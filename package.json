@@ -1,0 +1,24 @@
+{
+  "name": "exabit-me",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "check": "astro check",
+    "build": "astro build",
+    "build:draft": "astro build --mode draft",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/bricolage-grotesque": "^6.0.0",
+    "@fontsource-variable/instrument-sans": "^6.0.0",
+    "@fontsource-variable/newsreader": "^6.0.0",
+    "astro": "^7.5.3"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^5.9.3"
+  }
+}

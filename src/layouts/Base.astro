@@ -1,0 +1,37 @@
+---
+import '../styles/global.css';
+import Contact from '../components/Contact.astro';
+import { isDraftMode, site } from '../site';
+
+interface Props { title?: string; description?: string; type?: 'website' | 'article' }
+const { title, description = site.description, type = 'website' } = Astro.props;
+const fullTitle = title ? `${title} | exabit` : 'exabit: websites, mobile apps and dashboards';
+const url = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {isDraftMode && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#1b1e23" />
+    <link rel="canonical" href={url} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title="exabit blog" href="/rss.xml" />
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content="exabit" />
+    <meta property="og:title" content={title ?? fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={new URL('/og.png', Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <main id="main"><slot /></main>
+    <Contact />
+    <script>import '../scripts/bits';</script>
+  </body>
+</html>

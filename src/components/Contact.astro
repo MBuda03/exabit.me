@@ -1,0 +1,21 @@
+---
+import { site } from '../site';
+---
+<section id="contact">
+  <canvas class="backdrop" data-wave="0.5" data-offset="20" aria-hidden="true"></canvas>
+  <div class="ask">
+    <h2 class="display">What should we build?</h2>
+    <p>A few sentences about your idea, and a link to your current site if you have one, is enough to start.</p>
+    <a class="button" href={site.email ? `mailto:${site.email}` : '#contact'}>{site.emailLabel}</a>
+  </div>
+  <footer><span>{site.name}</span><span>{site.location}</span></footer>
+</section>
+
+<style>
+  section { position: relative; isolation: isolate; padding: clamp(72px, 8vw, 120px) var(--gutter) 28px; text-align: center; }
+  .ask { display: flex; flex-direction: column; align-items: center; gap: 24px; padding-bottom: clamp(220px, 23vw, 330px); }
+  h2 { max-width: 9em; }
+  p { font-size: 20px; color: var(--text-soft); max-width: 27em; text-wrap: balance; }
+  .button { margin-top: 6px; max-width: 100%; overflow-wrap: anywhere; }
+  footer { max-width: 1272px; margin: 0 auto; padding: 18px 26px; border-radius: 28px; background: var(--ground); display: flex; flex-wrap: wrap; gap: 6px 40px; justify-content: space-between; color: var(--text-soft); font-size: 16px; }
+</style>

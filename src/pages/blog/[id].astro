@@ -1,0 +1,68 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import PostCard from '../../components/PostCard.astro';
+import { coverSeed, dateLabel, getPosts } from '../../data/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post, i) => ({
+    params: { id: post.id },
+    props: { post, others: [...posts.slice(i + 1), ...posts.slice(0, i)].slice(0, 2) },
+  }));
+}
+
+const { post, others } = Astro.props;
+const { Content } = await render(post);
+const { title, description, date, cover } = post.data;
+---
+<Base title={title} description={description} type="article">
+  <article>
+    <div class="top">
+      <canvas class="backdrop" data-cover={cover} data-seed={coverSeed(post.id)} aria-hidden="true"></canvas>
+      <Header />
+      <div class="intro">
+        <h1>{title}</h1>
+        <p>{description}</p>
+        {date ? <time datetime={date.toISOString().slice(0, 10)}>{dateLabel(date)}</time> : <span>{dateLabel()}</span>}
+      </div>
+    </div>
+    <div class="sheet"><div class="prose"><Content /></div></div>
+  </article>
+  {others.length > 0 && (
+    <section class="more wrap">
+      <h2 class="title">Keep reading</h2>
+      <div class="posts">{others.map((other) => <PostCard post={other} />)}</div>
+    </section>
+  )}
+</Base>
+
+<style>
+  .top { position: relative; isolation: isolate; padding: 22px var(--gutter) calc(var(--sheet) + 300px); }
+  .top .backdrop { top: auto; bottom: 0; height: calc(var(--sheet) + 250px); }
+  .intro { max-width: 900px; margin: 0 auto; padding-top: clamp(56px, 7.5vw, 112px); display: flex; flex-direction: column; gap: 22px; }
+  h1 { font-size: clamp(40px, 5.6vw, 80px); line-height: 1; letter-spacing: -0.045em; }
+  .intro p { font-size: clamp(19px, 1.7vw, 23px); line-height: 1.5; color: var(--text-soft); max-width: 32em; }
+  .intro time, .intro span { color: var(--text-muted); }
+  .sheet { position: relative; margin-top: calc(-1 * var(--sheet)); padding: clamp(56px, 7vw, 104px) var(--gutter); border-radius: var(--sheet); background: var(--light); color: var(--ink); }
+
+  .prose { max-width: 660px; margin: 0 auto; font-size: 20px; line-height: 1.65; overflow-wrap: break-word; }
+  .prose :global(> * + *) { margin-top: 1.1em; }
+  .prose :global(h2) { margin-top: 1.9em; font-size: 32px; line-height: 1.15; letter-spacing: -0.03em; }
+  .prose :global(h3) { margin-top: 1.6em; font-size: 24px; line-height: 1.2; letter-spacing: -0.02em; }
+  .prose :global(h2 + *), .prose :global(h3 + *) { margin-top: 0.6em; }
+  .prose :global(a) { color: var(--red); text-underline-offset: 4px; }
+  .prose :global(ul), .prose :global(ol) { padding-left: 1.3em; margin-bottom: 0; }
+  .prose :global(li + li) { margin-top: 0.5em; }
+  .prose :global(li::marker) { color: var(--red); }
+  .prose :global(blockquote) { margin-inline: 0; font-size: 26px; line-height: 1.35; font-weight: 600; letter-spacing: -0.02em; }
+  .prose :global(img) { max-width: 100%; height: auto; border-radius: 20px; }
+  .prose :global(pre) { padding: 22px; border-radius: 20px; overflow-x: auto; font-size: 16px; line-height: 1.6; }
+  .prose :global(:not(pre) > code) { padding: 0.12em 0.4em; border-radius: 7px; background: #e3e5e9; font-size: 0.88em; }
+  .prose :global(table) { display: block; overflow-x: auto; border-collapse: collapse; }
+  .prose :global(td), .prose :global(th) { padding: 10px 24px 10px 0; text-align: left; vertical-align: top; border-bottom: 1px solid #d3d6dc; }
+
+  .more { width: calc(100% - 2 * var(--gutter)); padding: clamp(64px, 8vw, 112px) 0 clamp(16px, 3vw, 40px); }
+  .posts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 20px; margin-top: 36px; }
+</style>

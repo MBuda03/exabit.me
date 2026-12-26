@@ -1,0 +1,26 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { coverSeed, dateLabel } from '../data/posts';
+
+interface Props { post: CollectionEntry<'blog'>; featured?: boolean; heading?: 'h2' | 'h3' }
+const { post, featured = false, heading: Heading = 'h3' } = Astro.props;
+---
+<a class:list={['card', { featured }]} href={`/blog/${post.id}/`}>
+  <canvas data-cover={post.data.cover} data-seed={coverSeed(post.id)} aria-hidden="true"></canvas>
+  <span class="text">
+    <Heading>{post.data.title}</Heading>
+    {featured && <span class="description">{post.data.description}</span>}
+    <span class="date">{dateLabel(post.data.date)}</span>
+  </span>
+</a>
+
+<style>
+  .card { display: flex; flex-direction: column; min-width: 0; overflow: hidden; border-radius: 28px; background: var(--surface); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08); text-decoration: none; transition: transform 0.25s ease; }
+  .card:hover { transform: translateY(-5px); }
+  canvas { width: 100%; height: 230px; flex: none; }
+  .text { flex: 1; display: flex; flex-direction: column; gap: 12px; padding: 26px 28px 30px; }
+  h2, h3 { font-size: 25px; line-height: 1.15; letter-spacing: -0.03em; }
+  .description { color: var(--text-soft); max-width: 34em; }
+  .date { margin-top: auto; font-size: 16px; color: var(--text-muted); }
+  .featured h2, .featured h3 { font-size: clamp(28px, 2.6vw, 38px); }
+</style>

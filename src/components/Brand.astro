@@ -1,0 +1,77 @@
+---
+import '@fontsource-variable/newsreader';
+import '@fontsource-variable/bricolage-grotesque';
+import { accents, brands } from '../data/brands';
+
+const brand = brands[0];
+const start = `--bg: ${brand.bg}; --tint: ${brand.tint}; --site-ink: ${brand.ink}; --font: ${brand.font}; --weight: ${brand.weight}; --spacing: ${brand.spacing}; --accent: ${accents[brand.accent].value}`;
+---
+<section id="brand" data-brand>
+  <div class="wrap">
+    <div class="intro">
+      <h2 class="title">It should look like you, not like a template</h2>
+      <p>Change the business, the colour and the corners. This site redraws itself.</p>
+    </div>
+    <div class="controls">
+      <div class="segmented" role="group" aria-label="Business">
+        {brands.map(({ label }, i) => <button type="button" data-kind aria-pressed={i === 0 ? 'true' : 'false'}>{label}</button>)}
+      </div>
+      <div class="swatches" role="group" aria-label="Colour">
+        {accents.map(({ name, value }, i) => (
+          <button type="button" data-accent aria-label={name} aria-pressed={i === brand.accent ? 'true' : 'false'}><span style={`background: ${value}`}></span></button>
+        ))}
+      </div>
+      <label>Corners<input type="range" data-corners min="0" max="36" value="18" /></label>
+    </div>
+
+    <div class="site" data-site style={start}>
+      <div class="bar">
+        <span class="name" data-text="name">{brand.name}</span>
+        <span class="links"><span data-text="nav1">{brand.nav[0]}</span><span data-text="nav2">{brand.nav[1]}</span><span>Contact</span></span>
+      </div>
+      <div class="body">
+        <div class="copy">
+          <p class="headline" data-text="title">{brand.title}</p>
+          <p data-text="text">{brand.text}</p>
+          <span class="cta" data-text="cta">{brand.cta}</span>
+        </div>
+        <div class="art">
+          <svg aria-hidden="true" viewBox="0 0 240 200"><path class="shape" data-shape d={brand.shape}></path><path class="detail" data-detail d={brand.detail}></path></svg>
+        </div>
+      </div>
+    </div>
+    <p class="note">Invented businesses, for demonstration</p>
+  </div>
+</section>
+
+<script>import '../scripts/brand';</script>
+
+<style>
+  section { padding: clamp(80px, 9.5vw, 144px) var(--gutter); }
+  .intro { display: flex; flex-direction: column; align-items: center; gap: 18px; margin-bottom: clamp(32px, 4vw, 56px); text-align: center; }
+  .intro p { font-size: 20px; color: var(--text-soft); max-width: 30em; text-wrap: balance; }
+  .controls { display: flex; flex-wrap: wrap; gap: 16px 36px; align-items: center; justify-content: center; margin-bottom: 28px; }
+  .swatches { display: flex; gap: 6px; }
+  .swatches button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border-radius: 50%; background: transparent; }
+  .swatches button[aria-pressed='true'] { box-shadow: inset 0 0 0 2px #fff; }
+  .swatches span { width: 30px; height: 30px; border-radius: 50%; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.35); }
+  label { display: flex; align-items: center; gap: 14px; min-height: 44px; }
+  input { width: 150px; height: 44px; accent-color: var(--bit); }
+
+  .site { --radius: 18px; overflow: hidden; border-radius: clamp(20px, 2.4vw, 32px); background: var(--bg); color: var(--site-ink); box-shadow: 0 0 0 1px rgb(255 255 255 / 0.12), 0 60px 120px -40px #000; transition: background-color 0.4s ease, color 0.4s ease; }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: center; justify-content: space-between; padding: 22px clamp(20px, 3.4vw, 44px); }
+  .name, .headline { font-family: var(--font); font-weight: var(--weight); }
+  .name { font-size: 25px; letter-spacing: -0.02em; color: var(--accent); transition: color 0.4s ease; }
+  .links { display: flex; gap: 26px; font-size: 17px; }
+  .body { display: flex; flex-wrap: wrap; gap: 32px 48px; align-items: center; padding: 12px clamp(20px, 3.4vw, 44px) clamp(24px, 3.4vw, 44px); }
+  .copy { flex: 1 1 380px; min-width: 0; min-height: 270px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 20px; font-size: 19px; }
+  .copy p { max-width: 24em; }
+  .copy .headline { font-size: clamp(36px, 4.4vw, 62px); line-height: 1.04; letter-spacing: var(--spacing); text-wrap: balance; }
+  .cta { padding: 13px 24px; border-radius: min(var(--radius), 28px); background: var(--accent); color: #fff; font-weight: 600; transition: background-color 0.4s ease; }
+  .art { flex: 1 1 340px; min-width: 0; min-height: 340px; display: grid; place-items: center; border-radius: var(--radius); background: var(--accent); transition: background-color 0.4s ease; }
+  .art svg { width: 74%; }
+  .shape { fill: var(--bg); }
+  .detail { fill: var(--tint); }
+  .note { margin-top: 16px; text-align: center; font-size: 16px; color: var(--text-muted); }
+  @media (max-width: 760px) { .links { display: none; } }
+</style>

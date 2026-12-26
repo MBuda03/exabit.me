@@ -1,0 +1,113 @@
+---
+const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const hours = ['9:00', '10:30', '12:00', '14:00', '15:30', '17:00'];
+const counts = [6, 9, 7, 11, 8, 5];
+const guests = [
+  { name: 'Guest one', when: 'Mon 10:30', confirmed: true },
+  { name: 'Guest two', when: 'Tue 14:00', confirmed: false },
+  { name: 'Guest three', when: 'Fri 9:00', confirmed: false },
+];
+const services = [
+  { title: 'Websites', text: 'Company sites, landing pages and online stores, in as many languages as you need. Built with React or Laravel.' },
+  { title: 'Mobile apps', text: 'One codebase for iOS and Android, from first screen to the app stores. Built with Flutter.' },
+  { title: 'Dashboards and APIs', text: 'Bookings, orders and content in one place, so you can run things without calling a developer. Built with Laravel.' },
+];
+const pressed = (value: boolean) => (value ? 'true' : 'false');
+---
+<section id="build">
+  <div class="wrap">
+    <div class="intro">
+      <h2 class="title">Booked on a phone, on your screen a second later</h2>
+      <p>The app and the dashboard are one product. Pick a time and watch it arrive.</p>
+    </div>
+
+    <div class="demo" data-booking>
+      <div class="phone">
+        <div class="screen">
+          <div><h3>Book a visit</h3><p>45 minutes, any day</p></div>
+          <div class="days" role="group" aria-label="Day">
+            {days.map((day, i) => <button type="button" data-day={day} aria-pressed={pressed(i === 2)}>{day}</button>)}
+          </div>
+          <div class="hours" role="group" aria-label="Time">
+            {hours.map((hour, i) => <button type="button" data-hour={hour} aria-pressed={pressed(i === 1)}>{hour}</button>)}
+          </div>
+          <button type="button" class="button" data-book>Book Wed 10:30</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h3>This week</h3><p data-total aria-live="polite">46 bookings</p></div>
+        <div class="chart">
+          {days.map((day, i) => (
+            <div class:list={['bar', { current: i === 2 }]} data-bar={counts[i]} style={`--size: ${counts[i] / Math.max(...counts)}`}>
+              <strong data-count>{counts[i]}</strong><span class="fill"></span><span>{day}</span>
+            </div>
+          ))}
+        </div>
+        <ul data-rows role="list">
+          {guests.map(({ name, when, confirmed }) => (
+            <li>
+              <span class="who"><strong>{name}</strong><span>{when}</span></span>
+              <button type="button" data-confirm aria-pressed={pressed(confirmed)} aria-label={`Confirm ${name}, ${when}`}>{confirmed ? 'Confirmed' : 'Confirm'}</button>
+            </li>
+          ))}
+        </ul>
+        <template>
+          <li class="new">
+            <span class="who"><strong>You</strong><span data-when></span></span>
+            <button type="button" data-confirm aria-pressed="false">Confirm</button>
+          </li>
+        </template>
+        <p class="note">Demo data</p>
+      </div>
+    </div>
+
+    <div class="services">
+      {services.map(({ title, text }) => <div><h3>{title}</h3><p>{text}</p></div>)}
+    </div>
+  </div>
+</section>
+
+<script>import '../scripts/booking';</script>
+
+<style>
+  section { position: relative; margin-top: calc(-1 * var(--sheet)); padding: clamp(72px, 8.5vw, 128px) var(--gutter); border-radius: var(--sheet); background: var(--light); color: var(--ink); }
+  h3 { font-size: 28px; line-height: 1.12; letter-spacing: -0.03em; }
+  .intro { display: flex; flex-wrap: wrap; gap: 20px 64px; align-items: end; justify-content: space-between; margin-bottom: clamp(36px, 4.4vw, 64px); }
+  .intro h2 { flex: 1 1 520px; max-width: 12em; }
+  .intro p { flex: 0 1 340px; font-size: 20px; line-height: 1.5; color: var(--ink-soft); text-wrap: pretty; }
+  .demo { display: flex; flex-wrap: wrap; gap: clamp(20px, 3vw, 40px); align-items: center; justify-content: center; }
+
+  .phone { flex: 0 1 330px; min-width: 0; padding: 11px; border-radius: 48px; background: #101216; box-shadow: 0 50px 80px -34px rgb(22 25 29 / 0.6); }
+  .screen { display: flex; flex-direction: column; gap: 18px; padding: 34px 20px 20px; border-radius: 38px; background: var(--graphite); color: #fff; }
+  .screen p { margin-top: 4px; color: var(--text-muted); }
+  .days, .hours { display: grid; gap: 8px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .hours { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .days button, .hours button { min-height: 48px; padding: 0; border-radius: 15px; background: var(--control); font-size: 17px; font-weight: 600; transition: background-color 0.25s ease, color 0.25s ease; }
+  .days button[aria-pressed='true'], .hours button[aria-pressed='true'] { background: #fff; color: var(--ink); }
+  .screen .button { width: 100%; margin-top: 6px; }
+
+  .panel { flex: 1 1 520px; min-width: 0; padding: clamp(20px, 2.8vw, 36px); border-radius: 32px; background: #fff; box-shadow: 0 50px 90px -50px rgb(22 25 29 / 0.5), 0 0 0 1px rgb(22 25 29 / 0.06); }
+  .panel-head { display: flex; flex-wrap: wrap; gap: 4px 24px; justify-content: space-between; align-items: baseline; color: var(--ink); }
+  .panel-head p, .note { color: var(--ink-muted); }
+  .chart { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(6px, 1vw, 14px); height: 210px; margin: 24px 0 28px; }
+  .bar { display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; text-align: center; font-size: 16px; color: var(--ink-muted); }
+  .bar strong { color: var(--ink); font-weight: 600; }
+  .fill { height: calc(var(--size) * 128px); border-radius: 12px; background: #cdd1d8; transition: height 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.3s ease; }
+  .current .fill { background: var(--red); }
+  ul { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  li { display: flex; align-items: center; gap: 16px; padding: 9px 9px 9px 18px; border-radius: 18px; background: #fff; box-shadow: inset 0 0 0 1px #e3e5e9; }
+  li[hidden] { display: none; }
+  .new { animation: arrive 1.8s ease-out; }
+  .who { flex: 1 1 0; min-width: 0; line-height: 1.35; }
+  .who strong { display: block; font-weight: 600; }
+  .who span { font-size: 16px; color: var(--ink-muted); }
+  li button { min-height: 44px; min-width: 116px; padding: 0 18px; border-radius: 22px; background: var(--red); color: #fff; font-size: 16px; font-weight: 600; transition: background-color 0.2s ease; }
+  li button[aria-pressed='true'] { background: #e9ebee; color: var(--control); }
+  .note { margin-top: 14px; font-size: 16px; }
+  @keyframes arrive { from { background: #ffd5d2; } }
+
+  .services { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr)); gap: 32px 48px; margin-top: clamp(56px, 6.4vw, 96px); }
+  .services h3 { margin-bottom: 8px; font-size: 26px; line-height: 1.2; }
+  .services p { color: var(--ink-soft); }
+</style>
