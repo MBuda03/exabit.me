@@ -1,0 +1,32 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Header from '../../../components/Header.astro';
+import policy from '../../../data/mendwright-privacy.html?raw';
+
+// The same file as store/privacy-policy.html in the game's repository, where it is also shown inside the game.
+const text = policy.slice(policy.indexOf('</style>') + 8).replace(/<h1>.*?<\/h1>/, '').replace('</html>', '');
+---
+<Base title="Mendwright privacy policy" description="What the game Mendwright stores on your device, and how to reach us.">
+  <article>
+    <div class="top">
+      <Header />
+      <div class="intro">
+        <h1>Mendwright privacy policy</h1>
+        <p><a href="/projects/mendwright/">About the game</a></p>
+      </div>
+    </div>
+    <div class="sheet"><div class="prose" set:html={text} /></div>
+  </article>
+</Base>
+
+<style>
+  .top { padding: 22px var(--gutter) clamp(48px, 6vw, 88px); }
+  .intro { max-width: 660px; margin: 0 auto; padding-top: clamp(48px, 6vw, 88px); display: grid; gap: 18px; }
+  h1 { font-size: clamp(38px, 5vw, 64px); line-height: 1.02; letter-spacing: -0.045em; }
+  .intro a { color: var(--text-soft); text-underline-offset: 5px; }
+  .sheet { padding: clamp(48px, 6vw, 88px) var(--gutter); border-radius: var(--sheet); background: var(--light); color: var(--ink); }
+  .prose { max-width: 660px; margin: 0 auto; font-size: 19px; line-height: 1.65; overflow-wrap: break-word; }
+  .prose :global(p + p) { margin-top: 0.9em; }
+  .prose :global(h2) { margin: 1.6em 0 0.5em; font-size: 28px; line-height: 1.15; letter-spacing: -0.03em; }
+  .prose :global(a) { color: var(--red); text-underline-offset: 4px; }
+</style>

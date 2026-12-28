@@ -1,6 +1,6 @@
 # exabit.me
 
-The exabit website: a home page and a blog. Built with [Astro](https://astro.build) as static files.
+The exabit website: a home page, projects and a blog. Built with [Astro](https://astro.build) as static files.
 
 ## Work on it
 
@@ -30,6 +30,12 @@ cover: 0
 ```
 
 `cover` picks the bit pattern: 0 wave, 1 glow, 2 stripes. While `draft: true` is set, the post is left out of the public build and does not need a date. This repository is public, so a committed draft can still be read on GitHub.
+
+## Add a project
+
+Add it to `src/data/projects.ts` and make a page for it in `src/pages/projects/`.
+
+The Mendwright privacy policy is `src/data/mendwright-privacy.html`, a copy of `store/privacy-policy.html` in the game's repository. The app stores link to `/projects/mendwright/privacy/`, so keep that address, and change both files together.
 
 ## Publishing
 

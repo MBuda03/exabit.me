@@ -1,0 +1,63 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../../layouts/Base.astro';
+import Header from '../../../components/Header.astro';
+import { projects } from '../../../data/projects';
+import watch from '../../../assets/mendwright/watch.webp';
+import phone from '../../../assets/mendwright/phone.webp';
+import espresso from '../../../assets/mendwright/espresso.webp';
+import rover from '../../../assets/mendwright/rover.webp';
+import jukebox from '../../../assets/mendwright/jukebox.webp';
+import clock from '../../../assets/mendwright/clock.webp';
+
+const project = projects.find(({ id }) => id === 'mendwright')!;
+const screens = [
+  { src: watch, alt: 'Lowering the balance wheel into a pocket watch' },
+  { src: phone, alt: 'Sealing the frame of an opened phone' },
+  { src: espresso, alt: 'Testing the inside of an espresso machine with a multimeter' },
+  { src: rover, alt: 'Driving a repaired planet rover over red ground' },
+  { src: jukebox, alt: 'Choosing a record on a lit jukebox' },
+  { src: clock, alt: 'The finished town clock at night, with a thank-you note and three stars' },
+];
+---
+<Base title={project.name} description={project.summary}>
+  <div class="top">
+    <Header />
+    <div class="intro wrap">
+      <div>
+        <h1 class="display">{project.name}</h1>
+        <p>{project.summary}</p>
+        <p class="status">{project.status}</p>
+      </div>
+    </div>
+  </div>
+  <div class="sheet">
+    <div class="about">
+      <h2 class="title">One broken thing at a time</h2>
+      <div class="copy">
+        <p>Every job is one item, taken apart and put back together by hand. Undo the screws, clean off the dust, solder the loose joint, test the parts and switch it on to see it run.</p>
+        <p>There are 100 jobs in ten chapters. The first ones show you where to touch. The later ones give fewer clues and put you on the clock.</p>
+        <p>The game works without an internet connection and does not collect any data. Read the <a href="/projects/mendwright/privacy/">privacy policy</a>.</p>
+      </div>
+    </div>
+    <ul>{screens.map(({ src, alt }) => <li><Image src={src} alt={alt} widths={[360, 720]} sizes="(max-width: 700px) 62vw, 300px" /></li>)}</ul>
+  </div>
+</Base>
+
+<style>
+  .top { padding: 22px var(--gutter) clamp(56px, 7vw, 104px); }
+  .intro { padding-top: clamp(56px, 8vw, 120px); }
+  .intro p { margin-top: 24px; font-size: clamp(19px, 1.7vw, 23px); line-height: 1.5; color: var(--text-soft); max-width: 30em; }
+  .intro .status { font-size: 18px; color: var(--text-muted); }
+  .sheet { padding: clamp(56px, 7vw, 104px) 0; border-radius: var(--sheet); background: var(--light); color: var(--ink); }
+  .about { max-width: 1200px; width: calc(100% - 2 * var(--gutter)); margin: 0 auto; display: grid; grid-template-columns: 1fr 1.2fr; gap: 28px 64px; }
+  .copy { display: grid; gap: 1.1em; font-size: 20px; }
+  .copy a { color: var(--red); text-underline-offset: 4px; }
+  ul { list-style: none; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 18px; max-width: 1400px; margin: clamp(40px, 5vw, 72px) auto 0; padding: 0 var(--gutter); }
+  li :global(img) { display: block; width: 100%; height: auto; border-radius: 20px; }
+  @media (max-width: 1000px) {
+    .about { grid-template-columns: minmax(0, 1fr); }
+    ul { display: flex; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-left: var(--gutter); }
+    li { flex: 0 0 min(62vw, 270px); scroll-snap-align: start; }
+  }
+</style>

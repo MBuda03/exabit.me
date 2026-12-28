@@ -5,15 +5,16 @@ import { getPosts } from '../data/posts';
 const links = [
   { label: 'What we build', href: '/#build' },
   { label: 'Your brand', href: '/#brand' },
+  { label: 'Projects', href: '/projects/' },
 ];
 if ((await getPosts()).length) links.push({ label: 'Blog', href: '/blog/' });
-const inBlog = Astro.url.pathname.startsWith('/blog');
+const isHere = (href: string) => !href.includes('#') && Astro.url.pathname.startsWith(href.slice(0, -1));
 ---
 <header>
   <a class="home" href="/" aria-label="exabit home"><Logo /></a>
   <nav aria-label="Main">
     {links.map(({ label, href }) => (
-      <a href={href} aria-current={inBlog && href === '/blog/' ? 'true' : undefined}>{label}</a>
+      <a href={href} aria-current={isHere(href) ? 'true' : undefined}>{label}</a>
     ))}
   </nav>
   <a class="button" href="#contact">Start a project</a>
@@ -28,6 +29,6 @@ const inBlog = Astro.url.pathname.startsWith('/blog');
   .button { min-height: 48px; padding: 0 22px; font-size: 17px; }
   @media (max-width: 760px) {
     nav { order: 1; width: 100%; }
-    nav a { flex: 1 1 auto; padding: 9px 8px; }
+    nav a { flex: 1 1 auto; display: grid; place-items: center; padding: 9px 6px; }
   }
 </style>
