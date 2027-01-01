@@ -1,5 +1,7 @@
 ---
 import { site } from '../site';
+// Tips are for exabit in general, so the game's pages, which the app stores link to, do not show them.
+const tips = !Astro.url.pathname.startsWith('/projects/mendwright');
 ---
 <section id="contact">
   <canvas class="backdrop" data-wave="0.5" data-offset="20" aria-hidden="true"></canvas>
@@ -8,7 +10,7 @@ import { site } from '../site';
     <p>A few sentences about your idea, and a link to your current site if you have one, is enough to start.</p>
     <a class="button" href={site.email ? `mailto:${site.email}` : '#contact'}>{site.emailLabel}</a>
   </div>
-  <footer><span>{site.name}</span><span>{site.location}</span></footer>
+  <footer><span>{site.name}</span>{tips && <a href={site.coffee}>Buy me a coffee</a>}<span>{site.location}</span></footer>
 </section>
 
 <style>
@@ -17,5 +19,6 @@ import { site } from '../site';
   h2 { max-width: 9em; }
   p { font-size: 20px; color: var(--text-soft); max-width: 27em; text-wrap: balance; }
   .button { margin-top: 6px; max-width: 100%; overflow-wrap: anywhere; }
+  footer a { color: inherit; text-underline-offset: 4px; }
   footer { max-width: 1272px; margin: 0 auto; padding: 18px 26px; border-radius: 28px; background: var(--ground); display: flex; flex-wrap: wrap; gap: 6px 40px; justify-content: space-between; color: var(--text-soft); font-size: 16px; }
 </style>

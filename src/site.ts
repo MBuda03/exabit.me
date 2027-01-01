@@ -13,5 +13,6 @@ export const site = {
   description: 'exabit designs and builds websites, mobile apps and the dashboards that run them.',
   email,
   emailLabel: email || '[YOUR EMAIL ADDRESS]',
+  coffee: 'https://buymeacoffee.com/exabit',
   location: 'Cyprus',
 };
